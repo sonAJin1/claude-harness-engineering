@@ -1,0 +1,180 @@
+{
+  "format": "figjam-import",
+  "version": "1.0",
+  "project": "test-project",
+  "date": "2026-02-24",
+  "frames": [
+    {
+      "name": "EPIC-001: 핵심 할 일 관리 (MVP)",
+      "type": "SECTION",
+      "cards": [
+        {
+          "id": "US-001",
+          "type": "STICKY",
+          "content": "As a 바쁜 직장인\nI want to 텍스트 입력 후 Enter로 할 일을 추가하고 싶다\nSo that 마우스 없이 빠르게 할 일을 기록할 수 있다\n\n수용 기준:\n- Given 입력창에 텍스트 입력 When Enter 클릭 Then 목록에 즉시 추가\n- Given 빈 문자열 입력 When Enter 클릭 Then 추가되지 않음\n\nPoints: 2",
+          "color": "YELLOW",
+          "tag": "Must Have",
+          "points": 2,
+          "priority": "P0",
+          "fr": "FR-001"
+        },
+        {
+          "id": "US-002",
+          "type": "STICKY",
+          "content": "As a 사용자\nI want to 체크박스를 클릭해 할 일을 완료 표시하고 싶다\nSo that 어떤 작업을 마쳤는지 시각적으로 확인할 수 있다\n\n수용 기준:\n- Given 미완료 항목 When 체크박스 클릭 Then 취소선+흐림 처리\n- Given 완료 항목 When 체크박스 재클릭 Then 미완료로 복원\n\nPoints: 1",
+          "color": "YELLOW",
+          "tag": "Must Have",
+          "points": 1,
+          "priority": "P0",
+          "fr": "FR-002"
+        },
+        {
+          "id": "US-003",
+          "type": "STICKY",
+          "content": "As a 사용자\nI want to 삭제 버튼으로 할 일을 제거하고 싶다\nSo that 더 이상 필요 없는 항목을 정리할 수 있다\n\n수용 기준:\n- Given 할 일 항목 When 삭제 버튼 클릭 Then 즉시 목록에서 제거\n- Given 삭제 후 Then localStorage 자동 업데이트\n\nPoints: 1",
+          "color": "YELLOW",
+          "tag": "Must Have",
+          "points": 1,
+          "priority": "P0",
+          "fr": "FR-003"
+        },
+        {
+          "id": "US-004",
+          "type": "STICKY",
+          "content": "As a 사용자\nI want to 전체/활성/완료 탭으로 할 일을 필터링하고 싶다\nSo that 현재 해야 할 것과 완료한 것을 구분해서 볼 수 있다\n\n수용 기준:\n- Given 전체 탭 When 선택 Then 모든 항목 표시\n- Given 활성 탭 When 선택 Then 미완료 항목만 표시\n- Given 완료 탭 When 선택 Then 완료 항목만 표시\n\nPoints: 2",
+          "color": "YELLOW",
+          "tag": "Must Have",
+          "points": 2,
+          "priority": "P0",
+          "fr": "FR-005"
+        },
+        {
+          "id": "US-005",
+          "type": "STICKY",
+          "content": "As a 사용자\nI want to 페이지를 새로고침해도 할 일이 사라지지 않았으면 한다\nSo that 데이터 손실 걱정 없이 앱을 사용할 수 있다\n\n수용 기준:\n- Given 할 일 추가 후 When 페이지 새로고침 Then 할 일 목록 유지\n- Given 브라우저 탭 닫기 후 재오픈 Then 데이터 복원\n\nPoints: 2",
+          "color": "YELLOW",
+          "tag": "Must Have",
+          "points": 2,
+          "priority": "P0",
+          "fr": "FR-006"
+        },
+        {
+          "id": "US-006",
+          "type": "STICKY",
+          "content": "As a 사용자\nI want to 완료된 항목을 한 번에 모두 삭제하고 싶다\nSo that 화면을 빠르게 정리하고 미완료 항목에만 집중할 수 있다\n\n수용 기준:\n- Given 완료 항목 1개 이상 When 일괄 삭제 클릭 Then 완료 항목 전체 제거\n- Given 완료 항목 없음 When Then 버튼 비활성화\n\nPoints: 1",
+          "color": "GREEN",
+          "tag": "Should Have",
+          "points": 1,
+          "priority": "P1",
+          "fr": "FR-004"
+        },
+        {
+          "id": "US-007",
+          "type": "STICKY",
+          "content": "As a 데이터 관리가 중요한 사용자\nI want to 할 일 목록을 JSON 파일로 내보내고 싶다\nSo that 데이터를 백업하고 다른 기기에서 복원할 수 있다\n\n수용 기준:\n- Given 내보내기 클릭 When Then todo-export-YYYY-MM-DD.json 다운로드\n- JSON: [{id, text, completed, createdAt}] 구조\n\nPoints: 2",
+          "color": "GREEN",
+          "tag": "Should Have",
+          "points": 2,
+          "priority": "P1",
+          "fr": "FR-007"
+        },
+        {
+          "id": "US-008",
+          "type": "STICKY",
+          "content": "As a 첫 방문 사용자\nI want to 앱을 어떻게 쓰는지 즉시 알 수 있었으면 한다\nSo that 가이드 없이도 3초 안에 첫 할 일을 입력할 수 있다\n\n수용 기준:\n- Given 목록이 비어 있을 때 Then 온보딩 안내 텍스트 표시\n- Given 첫 항목 추가 When Then 안내 즉시 숨김\n\nPoints: 1",
+          "color": "GREEN",
+          "tag": "Should Have",
+          "points": 1,
+          "priority": "P1",
+          "fr": "FR-008"
+        }
+      ]
+    },
+    {
+      "name": "EPIC-002: 클라우드 동기화 (Phase 2)",
+      "type": "SECTION",
+      "cards": [
+        {
+          "id": "US-009",
+          "type": "STICKY",
+          "content": "As a 여러 기기를 사용하는 사용자\nI want to Google 계정으로 로그인하고 싶다\nSo that 모든 기기에서 같은 할 일 목록에 접근할 수 있다\n\n수용 기준:\n- Given 로그인 버튼 클릭 When Google OAuth Then 인증 완료 후 리디렉션\n\nPoints: 5",
+          "color": "BLUE",
+          "tag": "Could Have",
+          "points": 5,
+          "priority": "P2",
+          "phase": "Phase 2"
+        },
+        {
+          "id": "US-010",
+          "type": "STICKY",
+          "content": "As a 로그인 사용자\nI want to 할 일이 클라우드에 자동 저장되길 원한다\nSo that 기기를 바꿔도 데이터가 유지된다\n\n수용 기준:\n- Given 로그인 상태 When 할 일 추가/수정 Then 클라우드 자동 동기화\n- Given 다른 기기 접속 When Then 동일 데이터 표시\n\nPoints: 8",
+          "color": "BLUE",
+          "tag": "Could Have",
+          "points": 8,
+          "priority": "P2",
+          "phase": "Phase 2"
+        },
+        {
+          "id": "US-011",
+          "type": "STICKY",
+          "content": "As a 사용자\nI want to 할 일에 우선순위(높음/보통/낮음)를 설정하고 싶다\nSo that 중요한 작업에 먼저 집중할 수 있다\n\nPoints: 3",
+          "color": "BLUE",
+          "tag": "Could Have",
+          "points": 3,
+          "priority": "P2",
+          "phase": "Phase 2"
+        },
+        {
+          "id": "US-012",
+          "type": "STICKY",
+          "content": "As a 사용자\nI want to 마감일을 설정하고 알림을 받고 싶다\nSo that 기한을 놓치지 않을 수 있다\n\nPoints: 5",
+          "color": "BLUE",
+          "tag": "Could Have",
+          "points": 5,
+          "priority": "P2",
+          "phase": "Phase 2"
+        }
+      ]
+    },
+    {
+      "name": "EPIC-003: 협업 (Phase 3)",
+      "type": "SECTION",
+      "cards": [
+        {
+          "id": "US-013",
+          "type": "STICKY",
+          "content": "As a 팀원\nI want to 팀 공유 워크스페이스를 만들고 싶다\nSo that 팀과 할 일을 함께 관리할 수 있다\n\nPoints: 13",
+          "color": "GRAY",
+          "tag": "Won't Have",
+          "points": 13,
+          "priority": "P3",
+          "phase": "Phase 3"
+        },
+        {
+          "id": "US-014",
+          "type": "STICKY",
+          "content": "As a 팀장\nI want to 할 일에 담당자를 지정하고 싶다\nSo that 책임 소재가 명확해진다\n\nPoints: 8",
+          "color": "GRAY",
+          "tag": "Won't Have",
+          "points": 8,
+          "priority": "P3",
+          "phase": "Phase 3"
+        }
+      ]
+    }
+  ],
+  "legend": {
+    "colors": {
+      "YELLOW": "Must Have (MVP P0)",
+      "GREEN": "Should Have (MVP P1)",
+      "BLUE": "Could Have (Phase 2)",
+      "GRAY": "Won't Have (Phase 3)"
+    }
+  },
+  "summary": {
+    "total_stories": 14,
+    "total_points": 54,
+    "mvp_stories": 8,
+    "mvp_points": 12
+  }
+}

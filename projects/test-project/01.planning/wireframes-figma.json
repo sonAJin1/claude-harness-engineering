@@ -1,0 +1,181 @@
+{
+  "format": "figma-frames",
+  "version": "1.0",
+  "project": "test-project",
+  "date": "2026-02-24",
+  "screens": [
+    {
+      "id": "SCR-001",
+      "name": "메인 화면 — 할 일 목록",
+      "width": 375,
+      "height": 812,
+      "description": "앱의 핵심 화면. 입력창 + 목록 + 필터 탭 + 하단 카운터로 구성.",
+      "components": [
+        {
+          "type": "FRAME",
+          "name": "Header",
+          "x": 0, "y": 0, "width": 375, "height": 64,
+          "fill": "#1a73e8",
+          "children": [
+            { "type": "TEXT", "content": "Simple TODO", "x": 16, "y": 20, "fontSize": 22, "fontWeight": "700", "fill": "#ffffff" },
+            { "type": "TEXT", "content": "내보내기", "x": 310, "y": 22, "fontSize": 13, "fill": "#ffffff", "opacity": 0.85 }
+          ]
+        },
+        {
+          "type": "FRAME",
+          "name": "InputArea",
+          "x": 16, "y": 80, "width": 343, "height": 48,
+          "fill": "#ffffff",
+          "cornerRadius": 8,
+          "stroke": "#dadce0",
+          "children": [
+            { "type": "TEXT", "content": "할 일을 입력하세요... (Enter로 추가)", "x": 12, "y": 14, "fontSize": 14, "fill": "#9aa0a6" },
+            { "type": "RECTANGLE", "name": "AddButton", "x": 299, "y": 8, "width": 32, "height": 32, "fill": "#1a73e8", "cornerRadius": 6 },
+            { "type": "TEXT", "content": "+", "x": 311, "y": 10, "fontSize": 20, "fill": "#ffffff", "fontWeight": "700" }
+          ]
+        },
+        {
+          "type": "FRAME",
+          "name": "FilterTabs",
+          "x": 16, "y": 148, "width": 343, "height": 36,
+          "fill": "#f8f9fa",
+          "cornerRadius": 8,
+          "children": [
+            { "type": "RECTANGLE", "name": "TabAll_Active", "x": 2, "y": 2, "width": 111, "height": 32, "fill": "#1a73e8", "cornerRadius": 6 },
+            { "type": "TEXT", "content": "전체", "x": 44, "y": 10, "fontSize": 13, "fontWeight": "600", "fill": "#ffffff" },
+            { "type": "TEXT", "content": "활성", "x": 155, "y": 10, "fontSize": 13, "fill": "#5f6368" },
+            { "type": "TEXT", "content": "완료", "x": 270, "y": 10, "fontSize": 13, "fill": "#5f6368" }
+          ]
+        },
+        {
+          "type": "FRAME",
+          "name": "TodoItem_1",
+          "x": 16, "y": 204, "width": 343, "height": 52,
+          "fill": "#ffffff",
+          "cornerRadius": 8,
+          "stroke": "#dadce0",
+          "children": [
+            { "type": "RECTANGLE", "name": "Checkbox", "x": 12, "y": 16, "width": 20, "height": 20, "cornerRadius": 4, "stroke": "#dadce0" },
+            { "type": "TEXT", "content": "기획서 작성하기", "x": 44, "y": 17, "fontSize": 15, "fill": "#202124" },
+            { "type": "TEXT", "content": "✕", "x": 316, "y": 17, "fontSize": 14, "fill": "#9aa0a6" }
+          ]
+        },
+        {
+          "type": "FRAME",
+          "name": "TodoItem_2_Completed",
+          "x": 16, "y": 264, "width": 343, "height": 52,
+          "fill": "#f8f9fa",
+          "cornerRadius": 8,
+          "stroke": "#dadce0",
+          "children": [
+            { "type": "RECTANGLE", "name": "Checkbox_Checked", "x": 12, "y": 16, "width": 20, "height": 20, "cornerRadius": 4, "fill": "#1a73e8" },
+            { "type": "TEXT", "content": "✓", "x": 16, "y": 16, "fontSize": 12, "fill": "#ffffff" },
+            { "type": "TEXT", "content": "디자인 리뷰 참석", "x": 44, "y": 17, "fontSize": 15, "fill": "#9aa0a6", "strikethrough": true },
+            { "type": "TEXT", "content": "✕", "x": 316, "y": 17, "fontSize": 14, "fill": "#9aa0a6" }
+          ]
+        },
+        {
+          "type": "FRAME",
+          "name": "TodoItem_3",
+          "x": 16, "y": 324, "width": 343, "height": 52,
+          "fill": "#ffffff",
+          "cornerRadius": 8,
+          "stroke": "#dadce0",
+          "children": [
+            { "type": "RECTANGLE", "name": "Checkbox", "x": 12, "y": 16, "width": 20, "height": 20, "cornerRadius": 4, "stroke": "#dadce0" },
+            { "type": "TEXT", "content": "팀 미팅 준비", "x": 44, "y": 17, "fontSize": 15, "fill": "#202124" },
+            { "type": "TEXT", "content": "✕", "x": 316, "y": 17, "fontSize": 14, "fill": "#9aa0a6" }
+          ]
+        },
+        {
+          "type": "FRAME",
+          "name": "Footer",
+          "x": 0, "y": 748, "width": 375, "height": 64,
+          "fill": "#f8f9fa",
+          "stroke_top": "#dadce0",
+          "children": [
+            { "type": "TEXT", "content": "2개 항목 남음", "x": 16, "y": 22, "fontSize": 13, "fill": "#5f6368" },
+            { "type": "TEXT", "content": "완료 항목 삭제", "x": 260, "y": 22, "fontSize": 13, "fill": "#1a73e8" }
+          ]
+        }
+      ],
+      "flows": [
+        { "trigger": "입력창 Enter", "target": "SCR-001", "description": "새 할 일 추가 후 목록 갱신" },
+        { "trigger": "체크박스 클릭", "target": "SCR-001", "description": "완료 상태 토글" },
+        { "trigger": "내보내기 클릭", "target": "DOWNLOAD", "description": "JSON 파일 다운로드" }
+      ],
+      "stories": ["US-001", "US-002", "US-003", "US-004", "US-005", "US-006", "US-007"]
+    },
+    {
+      "id": "SCR-002",
+      "name": "빈 상태 (Empty State / 온보딩)",
+      "width": 375,
+      "height": 812,
+      "description": "첫 방문 또는 모든 항목 삭제 후 보이는 화면. 온보딩 안내 제공.",
+      "components": [
+        {
+          "type": "FRAME",
+          "name": "Header",
+          "x": 0, "y": 0, "width": 375, "height": 64,
+          "fill": "#1a73e8"
+        },
+        {
+          "type": "FRAME",
+          "name": "InputArea",
+          "x": 16, "y": 80, "width": 343, "height": 48,
+          "fill": "#ffffff",
+          "cornerRadius": 8,
+          "stroke": "#1a73e8",
+          "description": "첫 방문 시 포커스 강조"
+        },
+        {
+          "type": "FRAME",
+          "name": "EmptyState",
+          "x": 87, "y": 280, "width": 200, "height": 200,
+          "fill": "transparent",
+          "children": [
+            { "type": "TEXT", "content": "✅", "x": 85, "y": 0, "fontSize": 64 },
+            { "type": "TEXT", "content": "할 일이 없어요!", "x": 30, "y": 80, "fontSize": 20, "fontWeight": "700", "fill": "#202124" },
+            { "type": "TEXT", "content": "위 입력창에 할 일을 입력하고\nEnter를 눌러보세요 👆", "x": 10, "y": 115, "fontSize": 14, "fill": "#5f6368", "align": "center" }
+          ]
+        }
+      ],
+      "flows": [
+        { "trigger": "첫 할 일 추가", "target": "SCR-001", "description": "메인 화면으로 전환" }
+      ],
+      "stories": ["US-008"]
+    },
+    {
+      "id": "SCR-003",
+      "name": "완료 필터 화면",
+      "width": 375,
+      "height": 812,
+      "description": "완료 탭 선택 시 화면. 완료 항목만 표시, 일괄 삭제 버튼 강조.",
+      "components": [
+        {
+          "type": "FRAME",
+          "name": "Header",
+          "x": 0, "y": 0, "width": 375, "height": 64,
+          "fill": "#1a73e8"
+        },
+        {
+          "type": "FRAME",
+          "name": "FilterTabs_Completed_Active",
+          "x": 16, "y": 148, "width": 343, "height": 36,
+          "fill": "#f8f9fa",
+          "cornerRadius": 8,
+          "children": [
+            { "type": "TEXT", "content": "전체", "x": 44, "y": 10, "fontSize": 13, "fill": "#5f6368" },
+            { "type": "TEXT", "content": "활성", "x": 155, "y": 10, "fontSize": 13, "fill": "#5f6368" },
+            { "type": "RECTANGLE", "name": "TabCompleted_Active", "x": 230, "y": 2, "width": 111, "height": 32, "fill": "#1a73e8", "cornerRadius": 6 },
+            { "type": "TEXT", "content": "완료", "x": 270, "y": 10, "fontSize": 13, "fontWeight": "600", "fill": "#ffffff" }
+          ]
+        }
+      ],
+      "flows": [
+        { "trigger": "전체/활성 탭 클릭", "target": "SCR-001", "description": "해당 필터 화면으로 이동" }
+      ],
+      "stories": ["US-004", "US-006"]
+    }
+  ]
+}
